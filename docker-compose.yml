@@ -1,0 +1,17 @@
+services:
+    mysql:
+        image: mysql:8.4
+        container_name: clifton-mysql
+        environment:
+            MYSQL_USER: ${DB_USERNAME}
+            MYSQL_PASSWORD: ${DB_PASSWORD}
+            MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+            MYSQL_DATABASE: ${DB_DATABASE}
+        ports:
+            - "3307:3306"
+        volumes:
+            - clifton_mysql_data:/var/lib/mysql
+        restart: unless-stopped
+
+volumes:
+    clifton_mysql_data:
